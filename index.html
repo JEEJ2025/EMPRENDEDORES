@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA LATA GT · Pastel Artesanal Guatemalteco</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --gold: #C8922A;
+    --gold-light: #E8B84A;
+    --gold-pale: #F3DFA2;
+    --deep: #1C0F06;
+    --brown: #3D2410;
+    --cream: #F8F1E4;
+    --cream-warm: #EDE3CC;
+    --sage: #6B7E5E;
+    --rust: #A84A1A;
+    --off-white: #FDFAF5;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--deep);
+    background: var(--off-white);
+    overflow-x: hidden;
+  }
+
+  /* Noise grain overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .announcement {
+    background: var(--deep);
+    color: var(--gold-pale);
+    text-align: center;
+    padding: 0.7rem 1rem;
+    font-size: 0.82rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .announcement span {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: rgba(248, 241, 228, 0.96);
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(200,146,42,0.12);
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    background: rgba(28, 15, 6, 0.97);
+  }
+  nav.scrolled .nav-link { color: rgba(248,241,228,0.8); }
+  nav.scrolled .nav-link:hover { color: var(--gold); }
+  nav.scrolled .logo { color: var(--gold); }
+  nav.scrolled .nav-cta {
+    background: var(--gold);
+    color: var(--deep);
+  }
+
+  .nav-container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.1rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: var(--deep);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .logo span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-link {
+    color: var(--brown);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: color 0.3s;
+  }
+
+  .nav-link:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 0.65rem 1.6rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: var(--gold);
+    color: var(--deep);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    bottom: -0.05em;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28vw;
+    font-weight: 700;
+    color: rgba(200,146,42,0.04);
+    white-space: nowrap;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -3px;
+  }
+
+  .hero-orb1 {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,0.12) 0%, transparent 65%);
+    top: -200px;
+    right: -150px;
+    animation: drift 18s ease-in-out infinite;
+  }
+  .hero-orb2 {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,74,26,0.08) 0%, transparent 65%);
+    bottom: -100px;
+    left: -100px;
+    animation: drift 14s ease-in-out infinite reverse;
+  }
+
+  @keyframes drift {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(25px,-25px) scale(1.05); }
+  }
+
+  .hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .hero-left { animation: fadeSlideRight 1s 0.2s both; }
+
+  @keyframes fadeSlideRight {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(200,146,42,0.12);
+    border: 1px solid rgba(200,146,42,0.25);
+    border-radius: 50px;
+    padding: 0.45rem 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-tag-text {
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    line-height: 1.0;
+    color: var(--cream);
+    font-weight: 300;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: rgba(248,241,228,0.65);
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.95rem 2.2rem;
+    border-radius: 50px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--deep);
+    box-shadow: 0 8px 30px rgba(200,146,42,0.3);
+  }
+  .btn-gold:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(200,146,42,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid rgba(248,241,228,0.25);
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-metrics {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(200,146,42,0.15);
+  }
+
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .metric-label {
+    font-size: 0.78rem;
+    color: rgba(248,241,228,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+
+  /* Hero can visual */
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeSlideLeft 1s 0.4s both;
+  }
+
+  @keyframes fadeSlideLeft {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .can-wrap {
+    position: relative;
+    width: 320px;
+  }
+
+  .can-glow {
+    position: absolute;
+    inset: -60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,0.2) 0%, transparent 65%);
+    animation: drift 8s ease-in-out infinite;
+  }
+
+  .can-svg {
+    width: 100%;
+    filter: drop-shadow(0 40px 80px rgba(0,0,0,0.5));
+    animation: float 5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-14px) rotate(1deg); }
+  }
+
+  .can-badge {
+    position: absolute;
+    top: -10px;
+    right: -20px;
+    background: var(--gold);
+    color: var(--deep);
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(200,146,42,0.4);
+    animation: spin-slow 12s linear infinite;
+  }
+
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .can-badge-inner {
+    animation: spin-slow 12s linear infinite reverse;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ─── TRUST BAR ─── */
+  .trust-bar {
+    background: var(--cream-warm);
+    border-top: 1px solid rgba(200,146,42,0.15);
+    border-bottom: 1px solid rgba(200,146,42,0.15);
+    padding: 1.4rem 2.5rem;
+  }
+
+  .trust-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brown);
+    white-space: nowrap;
+  }
+
+  .trust-icon {
+    font-size: 1.2rem;
+  }
+
+  .trust-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(200,146,42,0.25);
+  }
+
+  /* ─── SECTION BASE ─── */
+  .section-wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 7rem 2.5rem;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 30px;
+    height: 1.5px;
+    background: var(--gold);
+  }
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--deep);
+    margin-bottom: 1.2rem;
+  }
+
+  .sec-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .sec-sub {
+    font-size: 1rem;
+    color: var(--sage);
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* ─── HOW IT WORKS ─── */
+  .how {
+    background: var(--deep);
+    color: var(--cream);
+  }
+
+  .how .section-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .how .sec-title { color: var(--cream); }
+  .how .sec-sub { color: rgba(248,241,228,0.6); }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: rgba(200,146,42,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 60px;
+    text-align: center;
+    transition: color 0.3s;
+  }
+
+  .step:hover .step-num { color: var(--gold); }
+
+  .step-body h3 {
+    font-size: 1.15rem;
+    color: var(--cream);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-body p {
+    font-size: 0.92rem;
+    color: rgba(248,241,228,0.6);
+    line-height: 1.75;
+  }
+
+  .how-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .how-card {
+    background: rgba(248,241,228,0.04);
+    border: 1px solid rgba(200,146,42,0.12);
+    border-radius: 20px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: all 0.3s;
+  }
+
+  .how-card:hover {
+    background: rgba(200,146,42,0.07);
+    border-color: rgba(200,146,42,0.25);
+    transform: translateX(6px);
+  }
+
+  .how-card-icon {
+    font-size: 2.2rem;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(200,146,42,0.1);
+    border-radius: 14px;
+  }
+
+  .how-card-text h4 {
+    font-size: 1.05rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .how-card-text p {
+    font-size: 0.88rem;
+    color: rgba(248,241,228,0.55);
+    line-height: 1.6;
+  }
+
+  /* ─── SABORES ─── */
+  .sabores-bg {
+    background: var(--cream);
+  }
+
+  .sabores-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .sabores-header .eyebrow { justify-content: center; }
+  .sabores-header .eyebrow::before { display: none; }
+
+  .flavors-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .flavor-card {
+    background: var(--off-white);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(200,146,42,0.1);
+    transition: all 0.4s ease;
+    position: relative;
+  }
+
+  .flavor-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(200,146,42,0.35);
+    box-shadow: 0 30px 60px rgba(44,26,14,0.12);
+  }
+
+  .flavor-card:first-child {
+    background: linear-gradient(145deg, #2C1A0E 0%, #3D2410 100%);
+    border-color: rgba(200,146,42,0.2);
+  }
+
+  .flavor-visual {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flavor-card:first-child .flavor-visual {
+    background: radial-gradient(circle at 50% 60%, rgba(200,146,42,0.15) 0%, transparent 70%);
+  }
+
+  .flavor-card:nth-child(2) .flavor-visual {
+    background: radial-gradient(circle at 50% 60%, rgba(220,80,80,0.08) 0%, transparent 70%);
+  }
+
+  .flavor-card:nth-child(3) .flavor-visual {
+    background: radial-gradient(circle at 50% 60%, rgba(232,201,122,0.12) 0%, transparent 70%);
+  }
+
+  .flavor-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--gold);
+    color: var(--deep);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 50px;
+  }
+
+  .flavor-body {
+    padding: 1.8rem 2rem 2rem;
+  }
+
+  .flavor-card:first-child .flavor-body { color: var(--cream); }
+
+  .flavor-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .flavor-card:first-child .flavor-name { color: var(--cream); }
+
+  .flavor-origin {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .flavor-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+  }
+
+  .flavor-card:first-child .flavor-desc { color: rgba(248,241,228,0.6); }
+
+  .flavor-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .flavor-tag {
+    background: rgba(200,146,42,0.1);
+    color: var(--gold);
+    border: 1px solid rgba(200,146,42,0.2);
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .flavor-card:first-child .flavor-tag {
+    background: rgba(200,146,42,0.15);
+  }
+
+  .flavor-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 1.5rem;
+    transition: gap 0.2s;
+  }
+  .flavor-cta:hover { gap: 0.9rem; }
+
+  /* ─── PROMOTIONS ─── */
+  .promos-bg {
+    background: var(--deep);
+  }
+
+  .promos-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+  .promos-header .eyebrow { justify-content: center; }
+  .promos-header .eyebrow::before { display: none; }
+  .promos-header .sec-title { color: var(--cream); }
+  .promos-header .sec-sub { color: rgba(248,241,228,0.55); margin: 0 auto; }
+
+  .promos-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5rem;
+  }
+
+  .promo-card {
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .promo-card:hover { transform: translateY(-4px); }
+
+  .promo-card.featured {
+    grid-row: 1 / 3;
+    background: linear-gradient(145deg, #C8922A 0%, #E8B84A 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 420px;
+  }
+
+  .promo-card.dark {
+    background: rgba(248,241,228,0.04);
+    border: 1px solid rgba(200,146,42,0.12);
+  }
+
+  .promo-card.accent {
+    background: rgba(168,74,26,0.18);
+    border: 1px solid rgba(168,74,26,0.25);
+  }
+
+  .promo-card.medium {
+    background: rgba(248,241,228,0.04);
+    border: 1px solid rgba(200,146,42,0.12);
+    grid-column: 2 / 4;
+  }
+
+  .promo-emoji {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+
+  .promo-card.featured .promo-emoji {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    font-size: 5rem;
+    opacity: 0.3;
+  }
+
+  .promo-tag {
+    display: inline-block;
+    background: rgba(28,15,6,0.2);
+    color: var(--deep);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+
+  .promo-card.dark .promo-tag,
+  .promo-card.accent .promo-tag,
+  .promo-card.medium .promo-tag {
+    background: rgba(200,146,42,0.12);
+    color: var(--gold);
+  }
+
+  .promo-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.7rem;
+    line-height: 1.2;
+    color: var(--deep);
+  }
+
+  .promo-card.dark .promo-title,
+  .promo-card.accent .promo-title,
+  .promo-card.medium .promo-title {
+    color: var(--cream);
+  }
+
+  .promo-desc {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: rgba(28,15,6,0.7);
+    margin-bottom: 1.5rem;
+  }
+
+  .promo-card.dark .promo-desc,
+  .promo-card.accent .promo-desc,
+  .promo-card.medium .promo-desc {
+    color: rgba(248,241,228,0.55);
+  }
+
+  .promo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--deep);
+    text-decoration: none;
+    transition: gap 0.2s;
+  }
+  .promo-card.dark .promo-link,
+  .promo-card.accent .promo-link,
+  .promo-card.medium .promo-link {
+    color: var(--gold);
+  }
+  .promo-link:hover { gap: 0.9rem; }
+
+  /* ─── CORPORATE / B2B ─── */
+  .b2b-bg {
+    background: var(--cream);
+  }
+
+  .b2b-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .b2b-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .b2b-feat {
+    background: var(--off-white);
+    border: 1px solid rgba(200,146,42,0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s;
+  }
+  .b2b-feat:hover {
+    border-color: rgba(200,146,42,0.3);
+    transform: translateY(-3px);
+  }
+
+  .b2b-feat-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .b2b-feat h4 { font-size: 0.95rem; font-weight: 700; color: var(--deep); margin-bottom: 0.4rem; }
+  .b2b-feat p { font-size: 0.83rem; color: var(--sage); line-height: 1.6; }
+
+  .b2b-visual {
+    position: relative;
+  }
+
+  .b2b-big-stat {
+    background: var(--deep);
+    color: var(--cream);
+    border-radius: 28px;
+    padding: 3rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .b2b-big-stat::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,146,42,0.1) 0%, transparent 70%);
+    top: -100px;
+    right: -80px;
+  }
+
+  .b2b-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+
+  .b2b-stat-label {
+    font-size: 0.9rem;
+    color: rgba(248,241,228,0.6);
+    max-width: 240px;
+    line-height: 1.5;
+  }
+
+  .b2b-mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .b2b-mini {
+    background: var(--off-white);
+    border: 1px solid rgba(200,146,42,0.12);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+  }
+
+  .b2b-mini-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .b2b-mini-label {
+    font-size: 0.78rem;
+    color: var(--sage);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.4rem;
+  }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials-bg {
+    background: var(--off-white);
+    border-top: 1px solid rgba(200,146,42,0.1);
+    border-bottom: 1px solid rgba(200,146,42,0.1);
+  }
+
+  .test-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .test-header .eyebrow { justify-content: center; }
+  .test-header .eyebrow::before { display: none; }
+
+  .test-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .test-card {
+    background: var(--off-white);
+    border: 1px solid rgba(200,146,42,0.12);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+  .test-card:hover {
+    border-color: rgba(200,146,42,0.3);
+    box-shadow: 0 15px 40px rgba(44,26,14,0.08);
+  }
+
+  .test-stars {
+    color: var(--gold);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .test-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--deep);
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+  }
+
+  .test-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .test-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: rgba(200,146,42,0.1);
+    flex-shrink: 0;
+  }
+
+  .test-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--deep);
+  }
+  .test-role {
+    font-size: 0.78rem;
+    color: var(--sage);
+    margin-top: 0.2rem;
+  }
+
+  /* ─── CTA FINAL ─── */
+  .final-cta {
+    background: var(--deep);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: 'LATA';
+    position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30vw;
+    font-weight: 700;
+    color: rgba(200,146,42,0.03);
+    bottom: -0.1em;
+    right: -0.05em;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .final-cta .section-wrap {
+    text-align: center;
+    padding: 9rem 2.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(200,146,42,0.1);
+    border: 1px solid rgba(200,146,42,0.2);
+    border-radius: 50px;
+    padding: 0.5rem 1.4rem;
+    font-size: 0.78rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .cta-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+  }
+
+  .cta-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .cta-sub {
+    font-size: 1.05rem;
+    color: rgba(248,241,228,0.6);
+    max-width: 520px;
+    margin: 0 auto 3rem;
+    line-height: 1.75;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-cream {
+    background: var(--cream);
+    color: var(--deep);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+  .btn-cream:hover {
+    background: var(--gold-pale);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(248,241,228,0.7);
+    border: 1.5px solid rgba(248,241,228,0.2);
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0E0805;
+    padding: 3rem 2.5rem;
+    color: rgba(248,241,228,0.4);
+  }
+
+  .footer-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .footer-copy {
+    font-size: 0.82rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-link {
+    color: rgba(248,241,228,0.45);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.3s;
+    font-weight: 500;
+  }
+  .footer-link:hover { color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .promos-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .promo-card.featured { grid-row: auto; }
+    .promo-card.medium { grid-column: auto; }
+  }
+
+  @media (max-width: 768px) {
+    .hero-inner,
+    .how .section-wrap,
+    .b2b-inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+    .hero-right { display: none; }
+    .hero h1 { font-size: 3rem; }
+    .hero-metrics { gap: 1.5rem; }
+    .flavors-grid,
+    .test-grid { grid-template-columns: 1fr; }
+    .promos-grid { grid-template-columns: 1fr; }
+    .promo-card.featured { min-height: 300px; }
+    .b2b-features { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .trust-inner { gap: 2rem; }
+    .trust-divider { display: none; }
+    .b2b-mini-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT -->
+<div class="announcement">
+  🚀 Ahora disponible para <span>envíos nacionales</span> · Primer pastel en lata de Centroamérica · <span>Sin refrigeración</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-container">
+    <div class="logo">LA <span>LATA</span> GT</div>
+    <ul class="nav-links">
+      <li><a href="#como-funciona" class="nav-link">Cómo Funciona</a></li>
+      <li><a href="#sabores" class="nav-link">Sabores</a></li>
+      <li><a href="#promociones" class="nav-link">Promociones</a></li>
+      <li><a href="#corporativo" class="nav-link">Corporativo</a></li>
+    </ul>
+    <a href="#contacto" class="nav-cta">Pedir Ahora →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">LATA</div>
+  <div class="hero-orb1"></div>
+  <div class="hero-orb2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <div class="hero-tag-dot"></div>
+        <span class="hero-tag-text">Primeros en Centroamérica</span>
+      </div>
+      <h1>El pastel que<br>puedes <em>enviar</em><br>a cualquier parte</h1>
+      <p class="hero-desc">
+        Pasteles artesanales guatemaltecos horneados y sellados en lata. Duran hasta 4 semanas sin refrigeración. Listos para regalar, enviar o disfrutar cuando quieras.
+      </p>
+      <div class="hero-actions">
+        <a href="#sabores" class="btn btn-gold">Ver Sabores →</a>
+        <a href="#como-funciona" class="btn btn-outline">¿Cómo funciona?</a>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-val">2</div>
+          <div class="metric-label">Semanas sin refrigerar</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">0%</div>
+          <div class="metric-label">Conservadores artificiales</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">🇬🇹</div>
+          <div class="metric-label">100% ingredientes locales</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="can-wrap">
+        <div class="can-glow"></div>
+        <div class="can-badge">
+          <div class="can-badge-inner">
+            <span>Sin</span>
+            <span>químicos</span>
+          </div>
+        </div>
+        <svg class="can-svg" viewBox="0 0 240 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="cg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#8A9A96"/>
+              <stop offset="12%" stop-color="#C8D8D4"/>
+              <stop offset="38%" stop-color="#E8F0EE"/>
+              <stop offset="58%" stop-color="#C4D2CE"/>
+              <stop offset="78%" stop-color="#A8B8B4"/>
+              <stop offset="100%" stop-color="#7A8E8A"/>
+            </linearGradient>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#B07820"/>
+              <stop offset="45%" stop-color="#D4A030"/>
+              <stop offset="100%" stop-color="#B07820"/>
+            </linearGradient>
+            <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E0ECEC"/>
+              <stop offset="100%" stop-color="#A8BCBA"/>
+            </linearGradient>
+            <filter id="shadow">
+              <feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity="0.4"/>
+            </filter>
+          </defs>
+          <!-- Body -->
+          <rect x="25" y="45" width="190" height="290" rx="12" fill="url(#cg)" filter="url(#shadow)"/>
+          <!-- Highlight strip -->
+          <rect x="48" y="45" width="10" height="290" rx="5" fill="rgba(255,255,255,0.25)"/>
+          <!-- Label area -->
+          <rect x="25" y="108" width="190" height="166" fill="url(#lg)"/>
+          <!-- Label inset -->
+          <rect x="50" y="122" width="140" height="138" rx="10" fill="rgba(248,241,228,0.95)"/>
+          <!-- Decorative circle -->
+          <circle cx="120" cy="168" r="30" fill="rgba(200,146,42,0.15)" stroke="rgba(200,146,42,0.3)" stroke-width="1.5"/>
+          <!-- Cacao leaf -->
+          <ellipse cx="132" cy="148" rx="10" ry="5" fill="#5A7048" transform="rotate(-35 132 148)"/>
+          <ellipse cx="119" cy="160" rx="8" ry="4" fill="#6B8258" transform="rotate(-25 119 160)"/>
+          <!-- Brand name -->
+          <text x="120" y="210" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#1C0F06" letter-spacing="2">LA LATA GT</text>
+          <text x="120" y="225" text-anchor="middle" font-family="Georgia, serif" font-size="7.5" fill="#C8922A" letter-spacing="3">ARTESANAL · GUATEMALTECO</text>
+          <!-- Flavor badge -->
+          <rect x="78" y="232" width="84" height="20" rx="10" fill="#1C0F06"/>
+          <text x="120" y="245" text-anchor="middle" font-family="Georgia, serif" font-size="9" fill="#E8B84A" letter-spacing="1.5">CHOCOLATE</text>
+          <!-- Top lid -->
+          <ellipse cx="120" cy="47" rx="95" ry="18" fill="url(#tg)"/>
+          <ellipse cx="120" cy="47" rx="95" ry="18" fill="none" stroke="#9AAEAC" stroke-width="1.5"/>
+          <!-- Pull ring -->
+          <ellipse cx="120" cy="42" rx="22" ry="8" fill="#C4D0CE"/>
+          <rect x="114" y="28" width="12" height="18" rx="5" fill="#B4C4C0"/>
+          <line x1="120" y1="38" x2="120" y2="48" stroke="#98AAAA" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Bottom -->
+          <ellipse cx="120" cy="333" rx="95" ry="13" fill="#96A8A4"/>
+          <ellipse cx="120" cy="333" rx="95" ry="13" fill="none" stroke="#82969A" stroke-width="1"/>
+          <!-- Seam lines -->
+          <rect x="25" y="103" width="190" height="7" rx="0" fill="rgba(0,0,0,0.1)"/>
+          <rect x="25" y="272" width="190" height="7" rx="0" fill="rgba(0,0,0,0.1)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <span class="trust-icon">🇬🇹</span>
+      <span>Hecho en Guatemala</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">🔬</span>
+      <span>Sin conservadores químicos</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">📦</span>
+      <span>Envíos a todo el país</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">✈️</span>
+      <span>Internacional disponible</span>
+    </div>
+    <div class="trust-divider"></div>
+    <div class="trust-item">
+      <span class="trust-icon">🎁</span>
+      <span>Ideal para regalos</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="como-funciona">
+  <div class="section-wrap">
+    <div>
+      <div class="eyebrow" style="color:var(--gold)">Nuestra Tecnología</div>
+      <h2 class="sec-title" style="color:var(--cream)">El secreto está<br>en el <em>proceso</em></h2>
+      <p class="sec-sub" style="color:rgba(248,241,228,0.55); margin-top:1rem;">
+        Horneamos directamente en lata con un proceso artesanal que combina ciencia y tradición guatemalteca. Cada lata es una obra sellada de frescura.
+      </p>
+      <div class="steps" style="margin-top:3rem;">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3>Masa artesanal </h3>
+            <p>Ingredientes 100% guatemaltecos con ajuste natural </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3>Horneado directo </h3>
+            <p>Proceso único a 155°C con liner de papel pergamino. Sin contacto plastico, metal y el alimento. Sellado simultáneo.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3>Sellado hermético al vacío</h3>
+            <p>La lata queda herméticamente cerrada, lista para resistir cualquier viaje.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="how-visual">
+      <div class="how-card">
+        <div class="how-card-icon">🌡️</div>
+        <div class="how-card-text">
+          <h4>Hasta 2 semanas sin refrigeración</h4>
+          <p>10 veces más que un pastel tradicional. Ideal para envíos y regalos.</p>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-card-icon">🚚</div>
+        <div class="how-card-text">
+          <h4>Envíable a cualquier parte</h4>
+          <p>Por primera vez, un pastel artesanal guatemalteco que viaja contigo.</p>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-card-icon">🌿</div>
+        <div class="how-card-text">
+          <h4>Cero conservadores artificiales</h4>
+          <p>Conservación 100% natural. Lo que ves en los ingredientes es todo lo que hay.</p>
+        </div>
+      </div>
+      <div class="how-card">
+        <div class="how-card-icon">🏔️</div>
+        <div class="how-card-text">
+          <h4>Ingredientes de origen guatemalteco</h4>
+          <p>Cacao, cardamomo, fresas guatemaltecas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SABORES -->
+<section class="sabores-bg" id="sabores">
+  <div class="section-wrap">
+    <div class="sabores-header">
+      <div class="eyebrow">Nuestros Sabores</div>
+      <h2 class="sec-title">Tres historias<br>de <em>Guatemala</em> en lata</h2>
+      <p class="sec-sub" style="margin:1rem auto 0;">Cada sabor fue desarrollado para maximizar conservación sin sacrificar ni un gramo de sabor artesanal.</p>
+    </div>
+
+    <div class="flavors-grid">
+      <!-- Chocolate -->
+      <div class="flavor-card">
+        <div class="flavor-visual">
+          🍫
+          <span class="flavor-badge">Más Popular</span>
+        </div>
+        <div class="flavor-body">
+          <div class="flavor-origin">Alta Verapaz</div>
+          <h3 class="flavor-name">Chocolate</h3>
+          <p class="flavor-desc">Cacao orgánico 100% de Alta Verapaz. Los polifenoles naturales refuerzan la conservación. Sabor intenso, auténtico, profundo.</p>
+          <div class="flavor-tags">
+            <span class="flavor-tag">Orgánico</span>
+            <span class="flavor-tag">Intenso</span>
+            <span class="flavor-tag">Artesanal</span>
+          </div>
+          <a href="#contacto" class="flavor-cta">Pedir ahora →</a>
+        </div>
+      </div>
+
+      <!-- Fresas -->
+      <div class="flavor-card">
+        <div class="flavor-visual">🍓</div>
+        <div class="flavor-body">
+          <div class="flavor-origin">Tierras Altas de Guatemala</div>
+          <h3 class="flavor-name">Fresas</h3>
+          <p class="flavor-desc">Fresas frescas de las tierras altas. Balance perfecto de acidez natural y dulzor frutal. Para quien busca frescura en cada bocado.</p>
+          <div class="flavor-tags">
+            <span class="flavor-tag">Frutal</span>
+            <span class="flavor-tag">Fresco</span>
+            <span class="flavor-tag">Natural</span>
+          </div>
+          <a href="#contacto" class="flavor-cta">Pedir ahora →</a>
+        </div>
+      </div>
+
+      <!-- Crema -->
+      <div class="flavor-card">
+        <div class="flavor-visual">🍰</div>
+        <div class="flavor-body">
+          <div class="flavor-origin">Receta Tradicional</div>
+          <h3 class="flavor-name">Crema</h3>
+          <p class="flavor-desc">Las recetas caceras reimaginada. Suave, cremoso, con esa nostalgia irresistible de los pasteles de casa. El clásico que nunca falla.</p>
+          <div class="flavor-tags">
+            <span class="flavor-tag">Clásico</span>
+            <span class="flavor-tag">Cremoso</span>
+            <span class="flavor-tag">Tradicional</span>
+          </div>
+          <a href="#contacto" class="flavor-cta">Pedir ahora →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMOCIONES -->
+<section class="promos-bg" id="promociones">
+  <div class="section-wrap">
+    <div class="promos-header">
+      <div class="eyebrow">Ofertas Especiales</div>
+      <h2 class="sec-title" style="color:var(--cream);">Regala algo <em>diferente</em></h2>
+      <p class="sec-sub">No más regalos genéricos. Con La Lata GT, envías sabor, historia y amor guatemalteco en una lata.</p>
+    </div>
+
+    <div class="promos-grid">
+      <!-- Featured promo -->
+      <div class="promo-card featured">
+        <span class="promo-emoji">🎁</span>
+        <div class="promo-tag">Más pedido</div>
+        <h3 class="promo-title">Pack Regalo Artesanal</h3>
+        <p class="promo-desc">Los tres sabores en una caja de regalo premium. Perfecto para cumpleaños, aniversarios o simplemente porque sí. Con nota personalizada incluida.</p>
+        <a href="#contacto" class="promo-link">Pedir mi pack →</a>
+      </div>
+
+      <!-- Seasonal -->
+      <div class="promo-card dark">
+        <span class="promo-emoji">🏢</span>
+        <div class="promo-tag">Temporada</div>
+        <h3 class="promo-title">Regalos Corporativos</h3>
+        <p class="promo-desc">Personaliza las latas con el logo de tu empresa. Pedidos mínimos para eventos y equipos.</p>
+        <a href="#contacto" class="promo-link">Saber más →</a>
+      </div>
+
+      <!-- Love -->
+      <div class="promo-card accent">
+        <span class="promo-emoji">💌</span>
+        <div class="promo-tag">Envíos</div>
+        <h3 class="promo-title">Envía a la distancia</h3>
+        <p class="promo-desc">¿Familia en USA o México? Envíales un pedazo de Guatemala. Sin que se dañe en el camino.</p>
+        <a href="#contacto" class="promo-link">Enviar amor →</a>
+      </div>
+
+      <!-- Suscripción -->
+      <div class="promo-card medium">
+        <span class="promo-emoji">📅</span>
+        <div class="promo-tag">Nuevo · Membresía</div>
+        <h3 class="promo-title">Suscripción Mensual — La Lata del Mes</h3>
+        <p class="promo-desc">Recibe un sabor exclusivo o edición limitada cada mes. Los suscriptores tienen acceso anticipado a nuevos sabores y descuentos especiales.</p>
+        <a href="#contacto" class="promo-link">Unirme a la membresía →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B2B / CORPORATIVO -->
+<section class="b2b-bg" id="corporativo">
+  <div class="section-wrap">
+    <div class="b2b-inner">
+      <div>
+        <div class="eyebrow">Para Empresas</div>
+        <h2 class="sec-title">¿Eres empresa,<br>cafetería o <em>hotel</em>?</h2>
+        <p class="sec-sub" style="margin-top:1rem;">Ofrecemos planes Locales para negocios que quieren ofrecer algo distinto. Marca personalizada, pedidos recurrentes y descuentos por volumen.</p>
+        <div class="b2b-features">
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">🏷️</div>
+            <h4>Marca blanca</h4>
+            <p>Personaliza las latas con tu logo y colores corporativos.</p>
+          </div>
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">📦</div>
+            <h4>Pedidos mayoreo</h4>
+            <p>Descuentos por volumen para cafeterías, hoteles y tiendas.</p>
+          </div>
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">🤝</div>
+            <h4>Alianzas estratégicas</h4>
+            <p>Presencia conjunta en eventos y ferias gourmet.</p>
+          </div>
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">🌎</div>
+            <h4>Exportación</h4>
+            <p>Envíos internacionales con DHL. Lleva Guatemala al mundo.</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="#contacto" class="btn btn-gold">Hablar con el equipo →</a>
+        </div>
+      </div>
+
+      <div class="b2b-visual">
+        <div class="b2b-big-stat">
+          <div class="b2b-stat-num">10×</div>
+          <div class="b2b-stat-label">Más vida útil que un pastel tradicional. Sin cadena de frío.</div>
+        </div>
+        <div class="b2b-mini-stats">
+          <div class="b2b-mini">
+            <div class="b2b-mini-val">2 sem</div>
+            <div class="b2b-mini-label">Sin refrigeración</div>
+          </div>
+          <div class="b2b-mini">
+            <div class="b2b-mini-val">3</div>
+            <div class="b2b-mini-label">Sabores disponibles</div>
+          </div>
+          <div class="b2b-mini">
+            <div class="b2b-mini-val">100%</div>
+            <div class="b2b-mini-label">Ingredientes locales</div>
+          </div>
+          <div class="b2b-mini">
+            <div class="b2b-mini-val">0%</div>
+            <div class="b2b-mini-label">Conservadores artificiales</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg">
+  <div class="section-wrap">
+    <div class="test-header">
+      <div class="eyebrow">Lo que dicen</div>
+      <h2 class="sec-title">Opiniones que<br><em>saben</em> a verdad</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"No podía creer que un pastel pudiera durar semanas sin refrigeración y seguir sabiendo así de bien. Lo envié a mi familia en Huehue y llegó perfecto."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩</div>
+          <div>
+            <div class="test-name">EE</div>
+            <div class="test-role">Guatemala Ciudad</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Lo pedí como regalo corporativo para mi equipo. Todos quedaron encantados y preguntando dónde conseguirlo. Definitivamente volvemos a pedir."</p>
+        <div class="test-author">
+          <div class="test-avatar">👨‍💼</div>
+          <div>
+            <div class="test-name">Eduardo</div>
+            <div class="test-role">Gerente de Marketing</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <p class="test-text">"Le mandé el de chocolate a mi hermana en Miami y me llamó llorando de lo rico. Dijo que le supo a casa. No hay mayor cumplido que ese."</p>
+        <div class="test-author">
+          <div class="test-avatar">👩‍🦱</div>
+          <div>
+            <div class="test-name">Cris</div>
+            <div class="test-role">Envío internacional · USA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final-cta" id="contacto">
+  <div class="section-wrap">
+    <div class="cta-eyebrow">
+      <span>🇬🇹</span> Hecho con amor en Guatemala
+    </div>
+    <h2 class="cta-title">¿Listo para probar<br>algo <em>único</em>?</h2>
+    <p class="cta-sub">Únete a los primeros en disfrutar el pastel artesanal que rompió todas las reglas. Escríbenos y te asesoramos.</p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/502" class="btn btn-gold">💬 Escribir por WhatsApp</a>
+      <a href="https://instagram.com" class="btn btn-ghost">📸 Seguirnos en Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">LA LATA GT</div>
+    <div class="footer-copy">© 2025 La Lata GT · Innovación Guatemalteca</div>
+    <div class="footer-links">
+      <a href="#" class="footer-link">Instagram</a>
+      <a href="#" class="footer-link">WhatsApp</a>
+      <a href="mailto:hola@lalata.gt" class="footer-link">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.flavor-card, .promo-card, .how-card, .test-card, .b2b-feat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
